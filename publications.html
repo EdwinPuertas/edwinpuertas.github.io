@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Publications by Edwin Puertas, PhD — NLP, AI, and Sustainability research." />
   <title>Publications — Edwin Puertas, PhD</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'none';" />
+  <link rel="canonical" href="https://edwinpuertas.github.io/publications.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://edwinpuertas.github.io/publications.html" />
+  <meta property="og:title" content="Publications — Edwin Puertas, PhD" />
+  <meta property="og:description" content="80+ publications in NLP, AI, and Sustainability. Edwin Puertas, Universidad Tecnológica de Bolívar." />
+  <meta property="og:image" content="https://edwinpuertas.github.io/public/images/photo.jpg" />
+  <meta name="twitter:card" content="summary" />
 
   <style>
     :root {
@@ -91,7 +100,7 @@
     #theme-toggle {
       background: none; border: 1px solid var(--color-border); border-radius: var(--radius);
       padding: 5px 10px; cursor: pointer; color: var(--color-muted); font-size: 0.8rem;
-      display: flex; align-items: center; gap: 5px; transition: all var(--transition);
+      display: flex; align-items: center; gap: 5px; transition: background-color var(--transition), color var(--transition), border-color var(--transition);
     }
     #theme-toggle:hover { color: var(--color-text); border-color: var(--color-accent); }
 
@@ -110,7 +119,7 @@
     .filter-btn {
       padding: 0.4rem 1rem; border-radius: 20px; border: 1px solid var(--color-border);
       background: var(--color-surface); color: var(--color-muted); font-size: 0.8rem;
-      cursor: pointer; transition: all var(--transition);
+      cursor: pointer; transition: background-color var(--transition), color var(--transition), border-color var(--transition);
     }
     .filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
     .filter-btn.active { background: var(--color-accent); color: #fff; border-color: var(--color-accent); }
@@ -157,7 +166,7 @@
     .pub-venue { font-size: 0.82rem; color: var(--color-muted); font-style: italic; }
     .pub-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.6rem; align-items: center; }
     .pub-cite { font-size: 0.75rem; color: var(--color-accent); font-weight: 600; }
-    .pub-link { font-size: 0.75rem; color: var(--color-accent); text-decoration: none; border: 1px solid var(--color-accent); border-radius: 4px; padding: 0.15rem 0.5rem; transition: all var(--transition); }
+    .pub-link { font-size: 0.75rem; color: var(--color-accent); text-decoration: none; border: 1px solid var(--color-accent); border-radius: 4px; padding: 0.15rem 0.5rem; transition: background-color var(--transition), color var(--transition), border-color var(--transition); }
     .pub-link:hover { background: var(--color-accent); color: #fff; }
 
     /* STATS BAR */
@@ -183,29 +192,55 @@
       .stats-bar { gap: 1rem; }
       .pub-item { padding: 1rem; }
     }
+
+    /* ============================================================
+       ACCESSIBILITY
+       ============================================================ */
+    .skip-link {
+      position: absolute; top: -40px; left: 0;
+      padding: 8px 16px; background: var(--color-accent); color: #fff;
+      text-decoration: none; font-size: 0.875rem; font-weight: 600;
+      z-index: 999; border-radius: 0 0 var(--radius) 0; transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+    :focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <nav>
+
+  <nav aria-label="Site navigation">
     <div class="nav-inner">
       <a href="index.html" class="nav-logo">Edwin Puertas</a>
       <div class="nav-links">
         <a href="index.html#sobre-mi"><span class="en">About</span><span class="es">Sobre mí</span></a>
         <a href="index.html#proyectos"><span class="en">Projects</span><span class="es">Proyectos</span></a>
-        <a href="publications.html" class="active"><span class="en">Publications</span><span class="es">Publicaciones</span></a>
+        <a href="publications.html" class="active" aria-current="page"><span class="en">Publications</span><span class="es">Publicaciones</span></a>
         <a href="index.html#experiencia"><span class="en">Experience</span><span class="es">Experiencia</span></a>
         <a href="index.html#redes"><span class="en">Contact</span><span class="es">Contacto</span></a>
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
-        <button id="theme-toggle" aria-label="Toggle theme">
+        <button id="theme-toggle" type="button" aria-label="Toggle theme">
           <span id="theme-icon">🌙</span>
         </button>
       </div>
     </div>
   </nav>
 
-  <main>
+  <main id="main-content">
     <div class="container">
 
       <!-- PAGE HEADER -->
@@ -217,14 +252,14 @@
         <p class="en">Research output in Natural Language Processing, AI, and Sustainability. Updated from Google Scholar.</p>
         <p class="es">Producción investigativa en Procesamiento de Lenguaje Natural, IA y Sostenibilidad. Actualizado desde Google Scholar.</p>
         <div class="scholar-link">
-          <a href="https://scholar.google.com/citations?user=S_OvkYEAAAAJ&hl=en" target="_blank" rel="noopener" class="pub-link">
+          <a href="https://scholar.google.com/citations?user=S_OvkYEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="pub-link">
             <span class="en">Full profile on Google Scholar →</span>
             <span class="es">Perfil completo en Google Scholar →</span>
           </a>
           &nbsp;
-          <a href="https://www.semanticscholar.org/author/Edwin-Puertas/2262229458" target="_blank" rel="noopener" class="pub-link">Semantic Scholar →</a>
+          <a href="https://www.semanticscholar.org/author/Edwin-Puertas/2262229458" target="_blank" rel="noopener noreferrer" class="pub-link">Semantic Scholar →</a>
           &nbsp;
-          <a href="https://orcid.org/0000-0002-0758-1851" target="_blank" rel="noopener" class="pub-link">ORCID →</a>
+          <a href="https://orcid.org/0000-0002-0758-1851" target="_blank" rel="noopener noreferrer" class="pub-link">ORCID →</a>
         </div>
       </div>
 
@@ -250,19 +285,20 @@
 
       <!-- FILTER BAR -->
       <div class="filter-bar" role="group" aria-label="Filter by type">
-        <button class="filter-btn active" data-filter="all">
+        <button class="filter-btn active" data-filter="all" aria-pressed="true" type="button">
           <span class="en">All</span><span class="es">Todos</span>
         </button>
-        <button class="filter-btn" data-filter="journal">
+        <button class="filter-btn" data-filter="journal" aria-pressed="false" type="button">
           <span class="en">Journals</span><span class="es">Revistas</span>
         </button>
-        <button class="filter-btn" data-filter="conference">
+        <button class="filter-btn" data-filter="conference" aria-pressed="false" type="button">
           <span class="en">Conferences</span><span class="es">Conferencias</span>
         </button>
-        <button class="filter-btn" data-filter="workshop">
+        <button class="filter-btn" data-filter="workshop" aria-pressed="false" type="button">
           <span class="en">Workshops / Shared Tasks</span><span class="es">Talleres / Tareas</span>
         </button>
       </div>
+      <p id="filter-status" aria-live="polite" class="sr-only"></p>
 
       <!-- ==================== 2026 ==================== -->
       <div class="year-group">
@@ -275,12 +311,12 @@
               <span class="badge badge-conf">Pattern Analysis and Applications</span>
             </div>
             <p class="pub-title">
-              <a href="https://doi.org/10.1007/s10044-026-01751-7" target="_blank" rel="noopener">Original-image-controlled evaluation of deep and hHybrid models for bacterial morphology classification in gram-stained microscopy</a>
+              <a href="https://doi.org/10.1007/s10044-026-01751-7" target="_blank" rel="noopener noreferrer">Original-image-controlled evaluation of deep and hHybrid models for bacterial morphology classification in gram-stained microscopy</a>
             </p>
             <p class="pub-authors">Menco-Tovar, A., Acevedo-Barrios, R., Puertas, E., &amp; Martinez-Santos, J. C.</p>
             <p class="pub-venue">Pattern Analysis and Applications (Springer), Vol. 29, article 183, 2026. DOI: 10.1007/s10044-026-01751-7</p>
             <div class="pub-meta">
-              <a href="https://doi.org/10.1007/s10044-026-01751-7" target="_blank" rel="noopener" class="pub-link">DOI</a>
+              <a href="https://doi.org/10.1007/s10044-026-01751-7" target="_blank" rel="noopener noreferrer" class="pub-link">DOI</a>
             </div>
           </li>
 
@@ -290,12 +326,12 @@
               <span class="badge badge-conf">Int. J. Prognostics Health Mgmt.</span>
             </div>
             <p class="pub-title">
-              <a href="https://doi.org/10.36001/IJPHM.2026.v17i1.4762" target="_blank" rel="noopener">Development of a Residual-Based Anomaly Detection System with Persistence Logic for Marine Diesel Generators</a>
+              <a href="https://doi.org/10.36001/IJPHM.2026.v17i1.4762" target="_blank" rel="noopener noreferrer">Development of a Residual-Based Anomaly Detection System with Persistence Logic for Marine Diesel Generators</a>
             </p>
             <p class="pub-authors">Mendoza, L. F., Puertas, E., Paipa-Sanabria, E., &amp; Martinez-Santos, J. C.</p>
             <p class="pub-venue">International Journal of Prognostics and Health Management, ISSN 2153-2648, Vol. 17, No. 1, 2026. DOI: 10.36001/IJPHM.2026.v17i1.4762</p>
             <div class="pub-meta">
-              <a href="https://doi.org/10.36001/IJPHM.2026.v17i1.4762" target="_blank" rel="noopener" class="pub-link">DOI</a>
+              <a href="https://doi.org/10.36001/IJPHM.2026.v17i1.4762" target="_blank" rel="noopener noreferrer" class="pub-link">DOI</a>
             </div>
           </li>
 
@@ -305,12 +341,12 @@
               <span class="badge badge-conf">Int. J. Prognostics Health Mgmt.</span>
             </div>
             <p class="pub-title">
-              <a href="https://doi.org/10.36001/IJPHM.2026.v17i1.4761" target="_blank" rel="noopener">Development of a Remaining Useful Life Prediction Model for Marine Diesel Engine Filtration Systems</a>
+              <a href="https://doi.org/10.36001/IJPHM.2026.v17i1.4761" target="_blank" rel="noopener noreferrer">Development of a Remaining Useful Life Prediction Model for Marine Diesel Engine Filtration Systems</a>
             </p>
             <p class="pub-authors">Suarez, J., Guimaraes, C., Paipa, E., Martinez-Santos, J. C., &amp; Puertas, E.</p>
             <p class="pub-venue">International Journal of Prognostics and Health Management, ISSN 2153-2648, Vol. 17, No. 1, 2026. DOI: 10.36001/IJPHM.2026.v17i1.4761</p>
             <div class="pub-meta">
-              <a href="https://doi.org/10.36001/IJPHM.2026.v17i1.4761" target="_blank" rel="noopener" class="pub-link">DOI</a>
+              <a href="https://doi.org/10.36001/IJPHM.2026.v17i1.4761" target="_blank" rel="noopener noreferrer" class="pub-link">DOI</a>
             </div>
           </li>
 
@@ -320,12 +356,12 @@
               <span class="badge badge-conf">Neural Computing and Applications</span>
             </div>
             <p class="pub-title">
-              <a href="https://doi.org/10.1007/s00521-026-11945-z" target="_blank" rel="noopener">Detection of diseases in cucumber using deep neural networks</a>
+              <a href="https://doi.org/10.1007/s00521-026-11945-z" target="_blank" rel="noopener noreferrer">Detection of diseases in cucumber using deep neural networks</a>
             </p>
             <p class="pub-authors">Menco-Tovar, A., Martinez-Santos, J. C., &amp; Puertas, E.</p>
             <p class="pub-venue">Neural Computing and Applications (Springer), Vol. 38, article 127, 2026. DOI: 10.1007/s00521-026-11945-z</p>
             <div class="pub-meta">
-              <a href="https://doi.org/10.1007/s00521-026-11945-z" target="_blank" rel="noopener" class="pub-link">DOI</a>
+              <a href="https://doi.org/10.1007/s00521-026-11945-z" target="_blank" rel="noopener noreferrer" class="pub-link">DOI</a>
             </div>
           </li>
 
@@ -335,12 +371,12 @@
               <span class="badge badge-conf">Technological Sustainability</span>
             </div>
             <p class="pub-title">
-              <a href="https://doi.org/10.1108/TECHS-05-2026-0113" target="_blank" rel="noopener">Two-echelon vehicle planning for parcel E-commerce delivery: an application in a megacity using electric three-wheelers</a>
+              <a href="https://doi.org/10.1108/TECHS-05-2026-0113" target="_blank" rel="noopener noreferrer">Two-echelon vehicle planning for parcel E-commerce delivery: an application in a megacity using electric three-wheelers</a>
             </p>
             <p class="pub-authors">Rincon-Garcia, N., Puertas, E., &amp; Vásquez, J.</p>
             <p class="pub-venue">Technological Sustainability (Emerald), 2026. DOI: 10.1108/TECHS-05-2026-0113</p>
             <div class="pub-meta">
-              <a href="https://doi.org/10.1108/TECHS-05-2026-0113" target="_blank" rel="noopener" class="pub-link">DOI</a>
+              <a href="https://doi.org/10.1108/TECHS-05-2026-0113" target="_blank" rel="noopener noreferrer" class="pub-link">DOI</a>
             </div>
           </li>
 
@@ -427,12 +463,12 @@
               <span class="badge badge-conf">SemEval-2026 · ACL</span>
             </div>
             <p class="pub-title">
-              <a href="https://aclanthology.org/2026.semeval-1.92" target="_blank" rel="noopener">VerbaNex AI at SemEval-2026 Task 2: DeBERTa for Longitudinal Valence and Arousal Prediction</a>
+              <a href="https://aclanthology.org/2026.semeval-1.92" target="_blank" rel="noopener noreferrer">VerbaNex AI at SemEval-2026 Task 2: DeBERTa for Longitudinal Valence and Arousal Prediction</a>
             </p>
             <p class="pub-authors">Moreno Novoa, M., Puertas, E., &amp; Martínez-Santos, J. C.</p>
             <p class="pub-venue">Proceedings of the 20th International Workshop on Semantic Evaluation (SemEval-2026), ACL, pp. 635–640, July 3–4, 2026</p>
             <div class="pub-meta">
-              <a href="https://aclanthology.org/2026.semeval-1.92" target="_blank" rel="noopener" class="pub-link">ACL Anthology</a>
+              <a href="https://aclanthology.org/2026.semeval-1.92" target="_blank" rel="noopener noreferrer" class="pub-link">ACL Anthology</a>
             </div>
           </li>
 
@@ -442,12 +478,12 @@
               <span class="badge badge-conf">SemEval-2026 · ACL</span>
             </div>
             <p class="pub-title">
-              <a href="https://aclanthology.org/2026.semeval-1.123" target="_blank" rel="noopener">VerbaNexAI at SemEval-2026 Task 7: Integrating Web Snippets and RAG for the Evaluation of Multilingual Cultural Knowledge in LLMs</a>
+              <a href="https://aclanthology.org/2026.semeval-1.123" target="_blank" rel="noopener noreferrer">VerbaNexAI at SemEval-2026 Task 7: Integrating Web Snippets and RAG for the Evaluation of Multilingual Cultural Knowledge in LLMs</a>
             </p>
             <p class="pub-authors">Almanza González, D., Serrano, J. E., Puertas, E., &amp; Martínez-Santos, J. C.</p>
             <p class="pub-venue">Proceedings of the 20th International Workshop on Semantic Evaluation (SemEval-2026), ACL, pp. 899–904, July 3–4, 2026</p>
             <div class="pub-meta">
-              <a href="https://aclanthology.org/2026.semeval-1.123" target="_blank" rel="noopener" class="pub-link">ACL Anthology</a>
+              <a href="https://aclanthology.org/2026.semeval-1.123" target="_blank" rel="noopener noreferrer" class="pub-link">ACL Anthology</a>
             </div>
           </li>
 
@@ -457,12 +493,12 @@
               <span class="badge badge-conf">SemEval-2026 · ACL</span>
             </div>
             <p class="pub-title">
-              <a href="https://aclanthology.org/2026.semeval-1.185" target="_blank" rel="noopener">VerbaNexAI at SemEval-2026 Task 6: Automatic Detection of Political Evasion through Hierarchical Classification with RoBERTa Large</a>
+              <a href="https://aclanthology.org/2026.semeval-1.185" target="_blank" rel="noopener noreferrer">VerbaNexAI at SemEval-2026 Task 6: Automatic Detection of Political Evasion through Hierarchical Classification with RoBERTa Large</a>
             </p>
             <p class="pub-authors">Jimenez, J. D., Gómez Sánchez, D., Serrano, J. E., Martínez-Santos, J. C., &amp; Puertas, E.</p>
             <p class="pub-venue">Proceedings of the 20th International Workshop on Semantic Evaluation (SemEval-2026), ACL, pp. 1429–1435, July 3–4, 2026</p>
             <div class="pub-meta">
-              <a href="https://aclanthology.org/2026.semeval-1.185" target="_blank" rel="noopener" class="pub-link">ACL Anthology</a>
+              <a href="https://aclanthology.org/2026.semeval-1.185" target="_blank" rel="noopener noreferrer" class="pub-link">ACL Anthology</a>
             </div>
           </li>
 
@@ -472,12 +508,12 @@
               <span class="badge badge-conf">BioNLP 2026 · ACL</span>
             </div>
             <p class="pub-title">
-              <a href="https://aclanthology.org/2026.bionlp-2.2" target="_blank" rel="noopener">VerbaNexAI at ClinicalSkillQA: A Two-Stage Generative Vision-Language Framework for Procedural Frame Ordering</a>
+              <a href="https://aclanthology.org/2026.bionlp-2.2" target="_blank" rel="noopener noreferrer">VerbaNexAI at ClinicalSkillQA: A Two-Stage Generative Vision-Language Framework for Procedural Frame Ordering</a>
             </p>
             <p class="pub-authors">Menco-Tovar, A., Serrano, J. E., Puertas, E., &amp; Martínez-Santos, J. C.</p>
             <p class="pub-venue">Proceedings of the BioNLP 2026 Shared Tasks Workshop, ACL, pp. 6–12, July 3–4, 2026</p>
             <div class="pub-meta">
-              <a href="https://aclanthology.org/2026.bionlp-2.2" target="_blank" rel="noopener" class="pub-link">ACL Anthology</a>
+              <a href="https://aclanthology.org/2026.bionlp-2.2" target="_blank" rel="noopener noreferrer" class="pub-link">ACL Anthology</a>
             </div>
           </li>
 
@@ -487,12 +523,12 @@
               <span class="badge badge-conf">SemEval-2026 · ACL</span>
             </div>
             <p class="pub-title">
-              <a href="https://aclanthology.org/2026.semeval-1.190" target="_blank" rel="noopener">VerbaNexAI at SemEval-2026 Task 5: Few-Shot Chain-of-Thought with Selective Self-Consistency and Isotonic Calibration for Word Sense Plausibility Rating</a>
+              <a href="https://aclanthology.org/2026.semeval-1.190" target="_blank" rel="noopener noreferrer">VerbaNexAI at SemEval-2026 Task 5: Few-Shot Chain-of-Thought with Selective Self-Consistency and Isotonic Calibration for Word Sense Plausibility Rating</a>
             </p>
             <p class="pub-authors">Peña Gnecco, D., Serrano, J. E., Puertas, E., &amp; Martínez-Santos, J. C.</p>
             <p class="pub-venue">Proceedings of the 20th International Workshop on Semantic Evaluation (SemEval-2026), ACL, pp. 1469–1476, July 3–4, 2026</p>
             <div class="pub-meta">
-              <a href="https://aclanthology.org/2026.semeval-1.190" target="_blank" rel="noopener" class="pub-link">ACL Anthology</a>
+              <a href="https://aclanthology.org/2026.semeval-1.190" target="_blank" rel="noopener noreferrer" class="pub-link">ACL Anthology</a>
             </div>
           </li>
 
@@ -502,12 +538,12 @@
               <span class="badge badge-conf">SemEval-2026 · ACL</span>
             </div>
             <p class="pub-title">
-              <a href="https://aclanthology.org/2026.semeval-1.392" target="_blank" rel="noopener">VerbaNexAI at SemEval-2026 Task 4: Two-Stage Narrative Similarity via Fine-Tuned Bi-Encoder with MLP Ensemble</a>
+              <a href="https://aclanthology.org/2026.semeval-1.392" target="_blank" rel="noopener noreferrer">VerbaNexAI at SemEval-2026 Task 4: Two-Stage Narrative Similarity via Fine-Tuned Bi-Encoder with MLP Ensemble</a>
             </p>
             <p class="pub-authors">Pertuz-Duran, P. A., Puertas, E., Serrano, J., &amp; Martínez-Santos, J. C.</p>
             <p class="pub-venue">Proceedings of the 20th International Workshop on Semantic Evaluation (SemEval-2026), ACL, pp. 3130–3136, July 3–4, 2026</p>
             <div class="pub-meta">
-              <a href="https://aclanthology.org/2026.semeval-1.392" target="_blank" rel="noopener" class="pub-link">ACL Anthology</a>
+              <a href="https://aclanthology.org/2026.semeval-1.392" target="_blank" rel="noopener noreferrer" class="pub-link">ACL Anthology</a>
             </div>
           </li>
 
@@ -624,13 +660,13 @@
               <span class="badge badge-conf">SemEval-2025 · ACL</span>
             </div>
             <p class="pub-title">
-              <a href="https://aclanthology.org/2025.semeval-1.1" target="_blank" rel="noopener">VerbaNexAI at SemEval-2025 Task 9: Advances and Challenges in the Automatic Detection of Food Hazards</a>
+              <a href="https://aclanthology.org/2025.semeval-1.1" target="_blank" rel="noopener noreferrer">VerbaNexAI at SemEval-2025 Task 9: Advances and Challenges in the Automatic Detection of Food Hazards</a>
             </p>
             <p class="pub-authors">Menco Tovar, A., Puertas, E., &amp; Martínez-Santos, J. C.</p>
             <p class="pub-venue">Proceedings of the 19th International Workshop on Semantic Evaluation (SemEval-2025), ACL, Vienna, 2025</p>
             <div class="pub-meta">
-              <a href="https://aclanthology.org/2025.semeval-1.1" target="_blank" rel="noopener" class="pub-link">ACL Anthology</a>
-              <a href="https://www.researchgate.net/publication/394456663" target="_blank" rel="noopener" class="pub-link">ResearchGate</a>
+              <a href="https://aclanthology.org/2025.semeval-1.1" target="_blank" rel="noopener noreferrer" class="pub-link">ACL Anthology</a>
+              <a href="https://www.researchgate.net/publication/394456663" target="_blank" rel="noopener noreferrer" class="pub-link">ResearchGate</a>
             </div>
           </li>
 
@@ -640,12 +676,12 @@
               <span class="badge badge-conf">SemEval-2025 · ACL</span>
             </div>
             <p class="pub-title">
-              <a href="https://aclanthology.org/2025.semeval-1.158" target="_blank" rel="noopener">VerbaNexAI at SemEval-2025 Task 11 Track A: A RoBERTa-Based Approach for the Classification of Emotions in Text</a>
+              <a href="https://aclanthology.org/2025.semeval-1.158" target="_blank" rel="noopener noreferrer">VerbaNexAI at SemEval-2025 Task 11 Track A: A RoBERTa-Based Approach for the Classification of Emotions in Text</a>
             </p>
             <p class="pub-authors">Almanza González, D., Puertas, E., &amp; Martínez-Santos, J. C.</p>
             <p class="pub-venue">Proceedings of SemEval-2025, ACL, Vienna, pp. 1192–1197</p>
             <div class="pub-meta">
-              <a href="https://aclanthology.org/2025.semeval-1.158" target="_blank" rel="noopener" class="pub-link">ACL Anthology</a>
+              <a href="https://aclanthology.org/2025.semeval-1.158" target="_blank" rel="noopener noreferrer" class="pub-link">ACL Anthology</a>
             </div>
           </li>
 
@@ -655,12 +691,12 @@
               <span class="badge badge-conf">SemEval-2025 · ACL</span>
             </div>
             <p class="pub-title">
-              <a href="https://aclanthology.org/2025.semeval-1.167" target="_blank" rel="noopener">VerbaNexAI at SemEval-2025 Task 2: Enhancing Entity-Aware Translation with Wikidata-Enriched MarianMT</a>
+              <a href="https://aclanthology.org/2025.semeval-1.167" target="_blank" rel="noopener noreferrer">VerbaNexAI at SemEval-2025 Task 2: Enhancing Entity-Aware Translation with Wikidata-Enriched MarianMT</a>
             </p>
             <p class="pub-authors">Peña Gnecco, D., Martínez-Santos, J. C., &amp; Puertas, E.</p>
             <p class="pub-venue">Proceedings of SemEval-2025, ACL, Vienna, pp. 1255–1262</p>
             <div class="pub-meta">
-              <a href="https://aclanthology.org/2025.semeval-1.167" target="_blank" rel="noopener" class="pub-link">ACL Anthology</a>
+              <a href="https://aclanthology.org/2025.semeval-1.167" target="_blank" rel="noopener noreferrer" class="pub-link">ACL Anthology</a>
             </div>
           </li>
 
@@ -670,12 +706,12 @@
               <span class="badge badge-conf">SemEval-2025 · ACL</span>
             </div>
             <p class="pub-title">
-              <a href="https://aclanthology.org/2025.semeval-1.202" target="_blank" rel="noopener">VerbaNexAI at SemEval-2025 Task 3: Fact Retrieval with Google Snippets for LLM Context Filtering to Identify Hallucinations</a>
+              <a href="https://aclanthology.org/2025.semeval-1.202" target="_blank" rel="noopener noreferrer">VerbaNexAI at SemEval-2025 Task 3: Fact Retrieval with Google Snippets for LLM Context Filtering to Identify Hallucinations</a>
             </p>
             <p class="pub-authors">Morillo, A., Puertas, E., &amp; Martínez-Santos, J. C.</p>
             <p class="pub-venue">Proceedings of the 19th International Workshop on Semantic Evaluation (SemEval-2025), ACL, Vienna, pp. 1534–1541</p>
             <div class="pub-meta">
-              <a href="https://aclanthology.org/2025.semeval-1.202" target="_blank" rel="noopener" class="pub-link">ACL Anthology</a>
+              <a href="https://aclanthology.org/2025.semeval-1.202" target="_blank" rel="noopener noreferrer" class="pub-link">ACL Anthology</a>
             </div>
           </li>
 
@@ -686,12 +722,12 @@
               <span class="badge badge-best">🥈 2nd place</span>
             </div>
             <p class="pub-title">
-              <a href="https://ceur-ws.org/Vol-4038/paper_97.pdf" target="_blank" rel="noopener">VerbaNexAI Lab at CheckThat! 2025: Fine-Tuning DeBERTa for Multi-Label Scientific Discourse Detection in Tweets</a>
+              <a href="https://ceur-ws.org/Vol-4038/paper_97.pdf" target="_blank" rel="noopener noreferrer">VerbaNexAI Lab at CheckThat! 2025: Fine-Tuning DeBERTa for Multi-Label Scientific Discourse Detection in Tweets</a>
             </p>
             <p class="pub-authors">Sosa Borrero, M. J., Serrano Castañeda, J. E., Martínez-Santos, J. C., &amp; Puertas Del Castillo, E. A.</p>
             <p class="pub-venue">CLEF 2025 Working Notes (CheckThat! Task 4a), CEUR-WS Vol-4038, pp. 1237–1245, Madrid, Spain</p>
             <div class="pub-meta">
-              <a href="https://ceur-ws.org/Vol-4038/paper_97.pdf" target="_blank" rel="noopener" class="pub-link">CEUR</a>
+              <a href="https://ceur-ws.org/Vol-4038/paper_97.pdf" target="_blank" rel="noopener noreferrer" class="pub-link">CEUR</a>
             </div>
           </li>
 
@@ -701,13 +737,13 @@
               <span class="badge badge-conf">eRisk 2025 / CLEF</span>
             </div>
             <p class="pub-title">
-              <a href="https://ceur-ws.org/Vol-4038/paper_126.pdf" target="_blank" rel="noopener">COTECMAR-UTB at eRisk 2025: Semantic-Centroid Symptom Ranking and Early Depression Detection using Adaptive Decision Rule</a>
+              <a href="https://ceur-ws.org/Vol-4038/paper_126.pdf" target="_blank" rel="noopener noreferrer">COTECMAR-UTB at eRisk 2025: Semantic-Centroid Symptom Ranking and Early Depression Detection using Adaptive Decision Rule</a>
             </p>
             <p class="pub-authors">Mendoza, L. F., Suarez, J., Puertas, E., Martínez-Santos, J. C., &amp; Serrano, J.</p>
             <p class="pub-venue">CLEF 2025 Working Notes, CEUR-WS Vol-4038, pp. 1562–1582, Madrid, Spain</p>
             <div class="pub-meta">
-              <a href="https://ceur-ws.org/Vol-4038/paper_126.pdf" target="_blank" rel="noopener" class="pub-link">CEUR</a>
-              <a href="https://www.researchgate.net/publication/395956488" target="_blank" rel="noopener" class="pub-link">ResearchGate</a>
+              <a href="https://ceur-ws.org/Vol-4038/paper_126.pdf" target="_blank" rel="noopener noreferrer" class="pub-link">CEUR</a>
+              <a href="https://www.researchgate.net/publication/395956488" target="_blank" rel="noopener noreferrer" class="pub-link">ResearchGate</a>
             </div>
           </li>
 
@@ -717,13 +753,13 @@
               <span class="badge badge-conf">TalentCLEF 2025 / CLEF</span>
             </div>
             <p class="pub-title">
-              <a href="https://ceur-ws.org/Vol-4038/paper_368.pdf" target="_blank" rel="noopener">COTECMAR-UTB at TalentCLEF 2025: Linking Job Titles and ESCO Skills with Sentence Transformer Embeddings</a>
+              <a href="https://ceur-ws.org/Vol-4038/paper_368.pdf" target="_blank" rel="noopener noreferrer">COTECMAR-UTB at TalentCLEF 2025: Linking Job Titles and ESCO Skills with Sentence Transformer Embeddings</a>
             </p>
             <p class="pub-authors">Llamas, J., Puertas, E., Serrano, J., &amp; Martínez-Santos, J. C.</p>
             <p class="pub-venue">CLEF 2025 Working Notes, CEUR-WS Vol-4038, pp. 4438–4447, Madrid, Spain</p>
             <div class="pub-meta">
-              <a href="https://ceur-ws.org/Vol-4038/paper_368.pdf" target="_blank" rel="noopener" class="pub-link">CEUR</a>
-              <a href="https://www.researchgate.net/publication/395968633" target="_blank" rel="noopener" class="pub-link">ResearchGate</a>
+              <a href="https://ceur-ws.org/Vol-4038/paper_368.pdf" target="_blank" rel="noopener noreferrer" class="pub-link">CEUR</a>
+              <a href="https://www.researchgate.net/publication/395968633" target="_blank" rel="noopener noreferrer" class="pub-link">ResearchGate</a>
             </div>
           </li>
 
@@ -734,12 +770,12 @@
               <span class="badge badge-best">🏆 1st place</span>
             </div>
             <p class="pub-title">
-              <a href="https://ceur-ws.org/Vol-4038/paper_228.pdf" target="_blank" rel="noopener">VerbaNexAI at CLEF 2025 JOKER Task 3: Multi-Model LLM Approach for Onomastic Wordplay Translation</a>
+              <a href="https://ceur-ws.org/Vol-4038/paper_228.pdf" target="_blank" rel="noopener noreferrer">VerbaNexAI at CLEF 2025 JOKER Task 3: Multi-Model LLM Approach for Onomastic Wordplay Translation</a>
             </p>
             <p class="pub-authors">Ramirez Atencio, M. P., Jimenez, J. D., Gómez Sánchez, D., Serrano, J. E., Martínez-Santos, J. C., &amp; Puertas Del Castillo, E. A.</p>
             <p class="pub-venue">CLEF 2025 Working Notes (JOKER Task 3), CEUR-WS Vol-4038, pp. 2860–2869, Madrid, Spain</p>
             <div class="pub-meta">
-              <a href="https://ceur-ws.org/Vol-4038/paper_228.pdf" target="_blank" rel="noopener" class="pub-link">CEUR</a>
+              <a href="https://ceur-ws.org/Vol-4038/paper_228.pdf" target="_blank" rel="noopener noreferrer" class="pub-link">CEUR</a>
             </div>
           </li>
 
@@ -749,12 +785,12 @@
               <span class="badge badge-conf">MentalRiskES / IberLEF 2025</span>
             </div>
             <p class="pub-title">
-              <a href="https://ceur-ws.org/Vol-4098/MENTALRISKES2025_paper7.pdf" target="_blank" rel="noopener">VerbaNexAI at MentalRiskES 2025: Early Detection of Gambling Disorders using Transformer Architectures and Machine Learning Models</a>
+              <a href="https://ceur-ws.org/Vol-4098/MENTALRISKES2025_paper7.pdf" target="_blank" rel="noopener noreferrer">VerbaNexAI at MentalRiskES 2025: Early Detection of Gambling Disorders using Transformer Architectures and Machine Learning Models</a>
             </p>
             <p class="pub-authors">Jimenez, J. D., Serrano, J. E., Martínez-Santos, J. C., &amp; Puertas, E.</p>
             <p class="pub-venue">IberLEF 2025, Proceedings of the Iberian Languages Evaluation Forum, CEUR-WS Vol-4098, Zaragoza, Spain</p>
             <div class="pub-meta">
-              <a href="https://ceur-ws.org/Vol-4098/MENTALRISKES2025_paper7.pdf" target="_blank" rel="noopener" class="pub-link">CEUR</a>
+              <a href="https://ceur-ws.org/Vol-4098/MENTALRISKES2025_paper7.pdf" target="_blank" rel="noopener noreferrer" class="pub-link">CEUR</a>
             </div>
           </li>
 
@@ -764,12 +800,12 @@
               <span class="badge badge-conf">ASQP-PT / IberLEF 2025</span>
             </div>
             <p class="pub-title">
-              <a href="https://ceur-ws.org/Vol-4098/ASQPPT2025_paper1.pdf" target="_blank" rel="noopener">VerbaNexAI at ASQP-PT 2025: Robust Detection of Tourism Aspects Using Pretrained Models and BIO Tagging in Portuguese</a>
+              <a href="https://ceur-ws.org/Vol-4098/ASQPPT2025_paper1.pdf" target="_blank" rel="noopener noreferrer">VerbaNexAI at ASQP-PT 2025: Robust Detection of Tourism Aspects Using Pretrained Models and BIO Tagging in Portuguese</a>
             </p>
             <p class="pub-authors">Moreno Novoa, M., Serrano, J., Martínez-Santos, J. C., &amp; Puertas, E.</p>
             <p class="pub-venue">IberLEF 2025, Proceedings of the Iberian Languages Evaluation Forum, CEUR-WS Vol-4098, Zaragoza, Spain</p>
             <div class="pub-meta">
-              <a href="https://ceur-ws.org/Vol-4098/ASQPPT2025_paper1.pdf" target="_blank" rel="noopener" class="pub-link">CEUR</a>
+              <a href="https://ceur-ws.org/Vol-4098/ASQPPT2025_paper1.pdf" target="_blank" rel="noopener noreferrer" class="pub-link">CEUR</a>
             </div>
           </li>
 
@@ -779,12 +815,12 @@
               <span class="badge badge-conf">REST-MEX / IberLEF 2025</span>
             </div>
             <p class="pub-title">
-              <a href="https://ceur-ws.org/Vol-4098/RESTMEX2025_paper19.pdf" target="_blank" rel="noopener">Application of Multitask BERT Models for the Classification of Sentiments, Types of Places, and Magical Towns in Spanish Tourist Reviews</a>
+              <a href="https://ceur-ws.org/Vol-4098/RESTMEX2025_paper19.pdf" target="_blank" rel="noopener noreferrer">Application of Multitask BERT Models for the Classification of Sentiments, Types of Places, and Magical Towns in Spanish Tourist Reviews</a>
             </p>
             <p class="pub-authors">Almanza-González, D., Serrano Castañeda, J. E., Martínez-Santos, J. C., &amp; Puertas, E.</p>
             <p class="pub-venue">IberLEF 2025, Proceedings of the Iberian Languages Evaluation Forum, CEUR-WS Vol-4098, Zaragoza, Spain</p>
             <div class="pub-meta">
-              <a href="https://ceur-ws.org/Vol-4098/RESTMEX2025_paper19.pdf" target="_blank" rel="noopener" class="pub-link">CEUR</a>
+              <a href="https://ceur-ws.org/Vol-4098/RESTMEX2025_paper19.pdf" target="_blank" rel="noopener noreferrer" class="pub-link">CEUR</a>
             </div>
           </li>
 
@@ -893,12 +929,12 @@
               <span class="badge badge-conf">LACCEI LEIRD 2025</span>
             </div>
             <p class="pub-title">
-              <a href="https://laccei.org/LEIRD2025-Cartagena/full-papers/Contribution_1122_final_a.pdf" target="_blank" rel="noopener">Predictive Model for STEM Vocational Guidance through Profile Analysis and Information Adaptation with a Gender Perspective</a>
+              <a href="https://laccei.org/LEIRD2025-Cartagena/full-papers/Contribution_1122_final_a.pdf" target="_blank" rel="noopener noreferrer">Predictive Model for STEM Vocational Guidance through Profile Analysis and Information Adaptation with a Gender Perspective</a>
             </p>
             <p class="pub-authors">Moreno Novoa, M., Henríquez Núñez, Y., Puertas, E., &amp; Martínez-Santos, J. C.</p>
             <p class="pub-venue">LACCEI Latin American and Caribbean Engineering Inspirational Role Model Development (LEIRD 2025), Cartagena, Colombia, 2025</p>
             <div class="pub-meta">
-              <a href="https://laccei.org/LEIRD2025-Cartagena/full-papers/Contribution_1122_final_a.pdf" target="_blank" rel="noopener" class="pub-link">PDF</a>
+              <a href="https://laccei.org/LEIRD2025-Cartagena/full-papers/Contribution_1122_final_a.pdf" target="_blank" rel="noopener noreferrer" class="pub-link">PDF</a>
             </div>
           </li>
 
@@ -926,13 +962,13 @@
               <span class="badge badge-conf">SemEval-2024 · ACL</span>
             </div>
             <p class="pub-title">
-              <a href="https://aclanthology.org/2024.semeval-1.194" target="_blank" rel="noopener">VerbaNexAI Lab at SemEval-2024 Task 1: A Multilayer Artificial Intelligence Model for Semantic Relationship Detection</a>
+              <a href="https://aclanthology.org/2024.semeval-1.194" target="_blank" rel="noopener noreferrer">VerbaNexAI Lab at SemEval-2024 Task 1: A Multilayer Artificial Intelligence Model for Semantic Relationship Detection</a>
             </p>
             <p class="pub-authors">Morillo, A., Peña, D., Martínez-Santos, J. C., &amp; Puertas, E.</p>
             <p class="pub-venue">Proceedings of SemEval-2024, ACL, Mexico City, pp. 1344–1350. DOI: 10.18653/v1/2024.semeval-1.194</p>
             <div class="pub-meta">
-              <a href="https://aclanthology.org/2024.semeval-1.194" target="_blank" rel="noopener" class="pub-link">ACL Anthology</a>
-              <a href="https://www.researchgate.net/publication/381914367" target="_blank" rel="noopener" class="pub-link">ResearchGate</a>
+              <a href="https://aclanthology.org/2024.semeval-1.194" target="_blank" rel="noopener noreferrer" class="pub-link">ACL Anthology</a>
+              <a href="https://www.researchgate.net/publication/381914367" target="_blank" rel="noopener noreferrer" class="pub-link">ResearchGate</a>
             </div>
           </li>
 
@@ -945,7 +981,7 @@
             <p class="pub-authors">Puertas, E., et al.</p>
             <p class="pub-venue">Proceedings of SemEval-2024, ACL, Mexico City, 2024</p>
             <div class="pub-meta">
-              <a href="https://aclanthology.org/volumes/2024.semeval-1/" target="_blank" rel="noopener" class="pub-link">ACL Proceedings</a>
+              <a href="https://aclanthology.org/volumes/2024.semeval-1/" target="_blank" rel="noopener noreferrer" class="pub-link">ACL Proceedings</a>
             </div>
           </li>
 
@@ -958,7 +994,7 @@
             <p class="pub-authors">Puertas, E., et al.</p>
             <p class="pub-venue">Proceedings of SemEval-2024, ACL, Mexico City, 2024</p>
             <div class="pub-meta">
-              <a href="https://aclanthology.org/volumes/2024.semeval-1/" target="_blank" rel="noopener" class="pub-link">ACL Proceedings</a>
+              <a href="https://aclanthology.org/volumes/2024.semeval-1/" target="_blank" rel="noopener noreferrer" class="pub-link">ACL Proceedings</a>
             </div>
           </li>
 
@@ -971,7 +1007,7 @@
             <p class="pub-authors">Pajaro, J., Puertas, E., et al.</p>
             <p class="pub-venue">Proceedings of the 6th Clinical NLP Workshop, ACL 2024</p>
             <div class="pub-meta">
-              <a href="https://aclanthology.org/volumes/2024.clinicalnlp-1/" target="_blank" rel="noopener" class="pub-link">ACL Proceedings</a>
+              <a href="https://aclanthology.org/volumes/2024.clinicalnlp-1/" target="_blank" rel="noopener noreferrer" class="pub-link">ACL Proceedings</a>
             </div>
           </li>
 
@@ -1007,7 +1043,7 @@
             <p class="pub-authors">Gonzalez-Henao, R. D., Marrugo-Tobon, D. A., Martínez-Santos, J. C., &amp; Puertas, E.</p>
             <p class="pub-venue">IberLEF 2024, Proceedings of the SEPLN 2024 Workshop, CEUR-WS Vol-3756, 2024</p>
             <div class="pub-meta">
-              <a href="https://ceur-ws.org/Vol-3756/" target="_blank" rel="noopener" class="pub-link">CEUR-WS Vol-3756</a>
+              <a href="https://ceur-ws.org/Vol-3756/" target="_blank" rel="noopener noreferrer" class="pub-link">CEUR-WS Vol-3756</a>
             </div>
           </li>
 
@@ -1041,7 +1077,7 @@
             <p class="pub-authors">Hernández-Díaz, N., Peñaloza, Y. C., Rios, Y. Y., Martínez-Santos, J. C., &amp; Puertas, E.</p>
             <p class="pub-venue">Multimedia Tools and Applications, Springer, 84(13):12659–12682, June 2024. DOI: 10.1007/s11042-024-19356-9</p>
             <div class="pub-meta">
-              <a href="https://doi.org/10.1007/s11042-024-19356-9" target="_blank" rel="noopener" class="pub-link">DOI</a>
+              <a href="https://doi.org/10.1007/s11042-024-19356-9" target="_blank" rel="noopener noreferrer" class="pub-link">DOI</a>
             </div>
           </li>
 
@@ -1064,7 +1100,7 @@
             <p class="pub-authors">Puertas, E., Cuadrado-Martínez, R., &amp; Martínez-Santos, J. C.</p>
             <p class="pub-venue">2024</p>
             <div class="pub-meta">
-              <a href="https://www.researchgate.net/publication/382928857" target="_blank" rel="noopener" class="pub-link">ResearchGate</a>
+              <a href="https://www.researchgate.net/publication/382928857" target="_blank" rel="noopener noreferrer" class="pub-link">ResearchGate</a>
             </div>
           </li>
 
@@ -1086,8 +1122,8 @@
             <p class="pub-authors">Cuadrado-Martínez, R., Puertas, E., Martínez-Santos, J. C.</p>
             <p class="pub-venue">Proceedings of the 17th International Workshop on Semantic Evaluation (SemEval-2023), ACL</p>
             <div class="pub-meta">
-              <a href="https://aclanthology.org/2023.semeval-1.214" target="_blank" rel="noopener" class="pub-link">ACL Anthology</a>
-              <a href="https://www.semanticscholar.org/paper/UTB-NLP-at-SemEval-2023-Task-3%3A-Weirdness%2C-Lexical-Cuadrado-Martinez/2b950f92b09d422212cd5076b7b1cfa32a1edf9d" target="_blank" rel="noopener" class="pub-link">Semantic Scholar</a>
+              <a href="https://aclanthology.org/2023.semeval-1.214" target="_blank" rel="noopener noreferrer" class="pub-link">ACL Anthology</a>
+              <a href="https://www.semanticscholar.org/paper/UTB-NLP-at-SemEval-2023-Task-3%3A-Weirdness%2C-Lexical-Cuadrado-Martinez/2b950f92b09d422212cd5076b7b1cfa32a1edf9d" target="_blank" rel="noopener noreferrer" class="pub-link">Semantic Scholar</a>
             </div>
           </li>
 
@@ -1100,8 +1136,8 @@
             <p class="pub-authors">Cuadrado-Martínez, R., Puertas, E.</p>
             <p class="pub-venue">IberLEF 2023, Proceedings of the SEPLN 2023 Workshop</p>
             <div class="pub-meta">
-              <a href="https://ceur-ws.org/Vol-3496/finances-paper4.pdf" target="_blank" rel="noopener" class="pub-link">CEUR-WS PDF</a>
-              <a href="https://www.semanticscholar.org/paper/Team-UTB-NLP-at-FinancES-2023%3A-Financial-Targeted-a-Cuadrado-Martinez/0739fcb8b15ad10ae83d8ad27be9f6ab4b6fc87c" target="_blank" rel="noopener" class="pub-link">Semantic Scholar</a>
+              <a href="https://ceur-ws.org/Vol-3496/finances-paper4.pdf" target="_blank" rel="noopener noreferrer" class="pub-link">CEUR-WS PDF</a>
+              <a href="https://www.semanticscholar.org/paper/Team-UTB-NLP-at-FinancES-2023%3A-Financial-Targeted-a-Cuadrado-Martinez/0739fcb8b15ad10ae83d8ad27be9f6ab4b6fc87c" target="_blank" rel="noopener noreferrer" class="pub-link">Semantic Scholar</a>
             </div>
           </li>
 
@@ -1224,7 +1260,7 @@
               <span class="badge badge-best">★ Most Cited</span>
             </div>
             <p class="pub-title">
-              <a href="https://doi.org/10.1016/j.jclepro.2021.127692" target="_blank" rel="noopener">
+              <a href="https://doi.org/10.1016/j.jclepro.2021.127692" target="_blank" rel="noopener noreferrer">
                 A Sustainability Maturity Model for Micro, Small and Medium-Sized Enterprises (MSMEs) Based on a Data Analytics Evaluation Approach
               </a>
             </p>
@@ -1232,7 +1268,7 @@
             <p class="pub-venue">Journal of Cleaner Production, vol. 311, art. 127692, Elsevier</p>
             <div class="pub-meta">
               <span class="pub-cite">75+ <span class="en">citations</span><span class="es">citas</span></span>
-              <a href="https://doi.org/10.1016/j.jclepro.2021.127692" target="_blank" rel="noopener" class="pub-link">DOI</a>
+              <a href="https://doi.org/10.1016/j.jclepro.2021.127692" target="_blank" rel="noopener noreferrer" class="pub-link">DOI</a>
             </div>
           </li>
 
@@ -1241,14 +1277,14 @@
               <span class="badge badge-journal">Journal</span>
             </div>
             <p class="pub-title">
-              <a href="https://doi.org/10.1007/s12559-021-09818-9" target="_blank" rel="noopener">
+              <a href="https://doi.org/10.1007/s12559-021-09818-9" target="_blank" rel="noopener noreferrer">
                 Detection of Sociolinguistic Features in Digital Social Networks for the Detection of Communities
               </a>
             </p>
             <p class="pub-authors">Puertas, E., et al.</p>
             <p class="pub-venue">Cognitive Computation, Springer, 2021</p>
             <div class="pub-meta">
-              <a href="https://doi.org/10.1007/s12559-021-09818-9" target="_blank" rel="noopener" class="pub-link">DOI</a>
+              <a href="https://doi.org/10.1007/s12559-021-09818-9" target="_blank" rel="noopener noreferrer" class="pub-link">DOI</a>
             </div>
           </li>
 
@@ -1268,7 +1304,7 @@
             <p class="pub-authors">Puertas, E., et al.</p>
             <p class="pub-venue">Various IEEE and ACM venues, 2018–2020</p>
             <div class="pub-meta">
-              <a href="https://scholar.google.com/citations?user=S_OvkYEAAAAJ&hl=en" target="_blank" rel="noopener" class="pub-link"><span class="en">See on Google Scholar</span><span class="es">Ver en Google Scholar</span></a>
+              <a href="https://scholar.google.com/citations?user=S_OvkYEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="pub-link"><span class="en">See on Google Scholar</span><span class="es">Ver en Google Scholar</span></a>
             </div>
           </li>
 
@@ -1312,19 +1348,24 @@
 
     /* FILTER */
     const filterBtns = document.querySelectorAll('.filter-btn');
+    const filterStatus = document.getElementById('filter-status');
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
+        filterBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
         const f = btn.dataset.filter;
+        let count = 0;
         document.querySelectorAll('.pub-item').forEach(item => {
-          item.dataset.hidden = (f !== 'all' && item.dataset.type !== f) ? 'true' : 'false';
+          const hide = f !== 'all' && item.dataset.type !== f;
+          item.dataset.hidden = hide ? 'true' : 'false';
+          if (!hide) count++;
         });
-        /* Hide year groups that become empty */
         document.querySelectorAll('.year-group').forEach(group => {
           const visible = group.querySelectorAll('.pub-item:not([data-hidden="true"])');
           group.style.display = visible.length === 0 ? 'none' : '';
         });
+        if (filterStatus) filterStatus.textContent = count + ' publication' + (count !== 1 ? 's' : '') + ' shown';
       });
     });
   </script>

@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="All research projects by Edwin Puertas, PhD — NLP, AI, Maritime Systems, and more." />
   <title>Projects — Edwin Puertas, PhD</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'none';" />
+  <link rel="canonical" href="https://edwinpuertas.github.io/projects.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://edwinpuertas.github.io/projects.html" />
+  <meta property="og:title" content="Projects — Edwin Puertas, PhD" />
+  <meta property="og:description" content="Research projects in NLP, AI, Maritime Systems. Edwin Puertas, Universidad Tecnológica de Bolívar." />
+  <meta property="og:image" content="https://edwinpuertas.github.io/public/images/photo.jpg" />
+  <meta name="twitter:card" content="summary" />
 
   <style>
     :root {
@@ -74,7 +83,7 @@
     #theme-toggle {
       background: none; border: 1px solid var(--color-border); border-radius: var(--radius);
       padding: 5px 10px; cursor: pointer; color: var(--color-muted); font-size: 0.8rem;
-      display: flex; align-items: center; gap: 5px; transition: all var(--transition);
+      display: flex; align-items: center; gap: 5px; transition: background-color var(--transition), color var(--transition), border-color var(--transition);
     }
     #theme-toggle:hover { color: var(--color-text); border-color: var(--color-accent); }
     #theme-toggle svg { width: 15px; height: 15px; fill: currentColor; }
@@ -94,7 +103,7 @@
     .status-chip {
       font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
       padding: 0.3rem 0.85rem; border-radius: 20px; border: 1px solid var(--color-border);
-      color: var(--color-muted); cursor: pointer; transition: all var(--transition);
+      color: var(--color-muted); cursor: pointer; transition: background-color var(--transition), color var(--transition), border-color var(--transition);
     }
     .status-chip.active-chip  { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
     .status-chip.recent-chip  { background: var(--color-tag-bg); color: var(--color-tag-text); border-color: var(--color-accent); }
@@ -135,23 +144,49 @@
     }
 
     .es { display: none; }
+
+    /* ============================================================
+       ACCESSIBILITY
+       ============================================================ */
+    .skip-link {
+      position: absolute; top: -40px; left: 0;
+      padding: 8px 16px; background: var(--color-accent); color: #fff;
+      text-decoration: none; font-size: 0.875rem; font-weight: 600;
+      z-index: 999; border-radius: 0 0 var(--radius) 0; transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+    :focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
 
   <nav aria-label="Site navigation">
     <div class="nav-inner">
       <a href="index.html" class="nav-logo">Edwin Puertas, PhD</a>
       <div class="nav-links">
         <a href="index.html#sobre-mi"><span class="en">About</span><span class="es">Sobre mí</span></a>
-        <a href="projects.html" class="active"><span class="en">Projects</span><span class="es">Proyectos</span></a>
+        <a href="projects.html" class="active" aria-current="page"><span class="en">Projects</span><span class="es">Proyectos</span></a>
         <a href="theses.html"><span class="en">Theses</span><span class="es">Tesis</span></a>
         <a href="publications.html"><span class="en">Publications</span><span class="es">Publicaciones</span></a>
         <a href="index.html#experiencia"><span class="en">Experience</span><span class="es">Experiencia</span></a>
         <a href="index.html#redes"><span class="en">Contact</span><span class="es">Contacto</span></a>
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
-        <button id="theme-toggle" aria-label="Toggle theme">
+        <button id="theme-toggle" type="button" aria-label="Toggle theme">
           <svg id="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 4.5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 12 4.5Zm0 12a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5a.75.75 0 0 1 .75-.75ZM4.5 12a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 4.5 12Zm12 0a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5a.75.75 0 0 1-.75-.75ZM6.697 6.697a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061L6.697 7.758a.75.75 0 0 1 0-1.06Zm9.546 9.545a.75.75 0 0 1 1.06 0l1.06 1.061a.75.75 0 1 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.061ZM6.697 17.303a.75.75 0 0 1 0-1.06l1.06-1.061a.75.75 0 1 1 1.061 1.06l-1.06 1.061a.75.75 0 0 1-1.061 0ZM16.243 6.697a.75.75 0 0 1 0 1.061l-1.06 1.06a.75.75 0 1 1-1.061-1.06l1.06-1.06a.75.75 0 0 1 1.061 0ZM12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Z"/>
           </svg>
@@ -163,7 +198,7 @@
     </div>
   </nav>
 
-  <main>
+  <main id="main-content">
     <div class="container">
 
       <a href="index.html#proyectos" class="back-link">← <span class="en">Back</span><span class="es">Volver</span></a>
@@ -179,7 +214,7 @@
 
         <article class="project-card">
           <div class="project-header">
-            <h3 class="project-title">KUMBE</h3>
+            <h2 class="project-title">KUMBE</h2>
             <span class="project-link"><span class="project-active"></span>Aug 2025 – <span class="en">Present</span><span class="es">Presente</span></span>
           </div>
           <p class="project-desc">
@@ -196,7 +231,7 @@
 
         <article class="project-card">
           <div class="project-header">
-            <h3 class="project-title">Navegando Hacia el Futuro · Mantenimiento 5.0</h3>
+            <h2 class="project-title">Navegando Hacia el Futuro · Mantenimiento 5.0</h2>
             <span class="project-link"><span class="project-active"></span>TRL 5 → 8 · 100 %</span>
           </div>
           <p class="project-desc" style="margin-bottom:0.5rem;">
@@ -224,7 +259,7 @@
 
         <article class="project-card">
           <div class="project-header">
-            <h3 class="project-title">FrameLens</h3>
+            <h2 class="project-title">FrameLens</h2>
             <span class="project-link"><span class="project-active"></span><span class="en">Active</span><span class="es">Activo</span></span>
           </div>
           <p class="project-desc">
@@ -240,7 +275,7 @@
 
         <article class="project-card">
           <div class="project-header">
-            <h3 class="project-title">MentalGuard</h3>
+            <h2 class="project-title">MentalGuard</h2>
             <span class="project-link"><span class="project-active"></span><span class="en">Active</span><span class="es">Activo</span></span>
           </div>
           <p class="project-desc">
@@ -258,7 +293,7 @@
 
         <article class="project-card">
           <div class="project-header">
-            <h3 class="project-title">ARC Gloria Monitor</h3>
+            <h2 class="project-title">ARC Gloria Monitor</h2>
             <span class="project-link">2026</span>
           </div>
           <p class="project-desc">
@@ -274,7 +309,7 @@
 
         <article class="project-card">
           <div class="project-header">
-            <h3 class="project-title">RAG Naval Assistant</h3>
+            <h2 class="project-title">RAG Naval Assistant</h2>
             <span class="project-link">2026</span>
           </div>
           <p class="project-desc">
@@ -290,7 +325,7 @@
 
         <article class="project-card">
           <div class="project-header">
-            <h3 class="project-title">Apollo</h3>
+            <h2 class="project-title">Apollo</h2>
             <span class="project-link">Oct 2023 – 2025</span>
           </div>
           <p class="project-desc">
@@ -307,7 +342,7 @@
 
         <article class="project-card">
           <div class="project-header">
-            <h3 class="project-title">TrueShield</h3>
+            <h2 class="project-title">TrueShield</h2>
             <span class="project-link">2025</span>
           </div>
           <p class="project-desc">
@@ -324,7 +359,7 @@
 
         <article class="project-card">
           <div class="project-header">
-            <h3 class="project-title">Mapping Motion</h3>
+            <h2 class="project-title">Mapping Motion</h2>
             <span class="project-link">2025</span>
           </div>
           <p class="project-desc">
@@ -340,7 +375,7 @@
 
         <article class="project-card">
           <div class="project-header">
-            <h3 class="project-title">Traffic Monitoring</h3>
+            <h2 class="project-title">Traffic Monitoring</h2>
             <span class="project-link">Jan 2023 – 2025</span>
           </div>
           <p class="project-desc">
@@ -356,7 +391,7 @@
 
         <article class="project-card">
           <div class="project-header">
-            <h3 class="project-title">PV-ROI</h3>
+            <h2 class="project-title">PV-ROI</h2>
             <span class="project-link">2023</span>
           </div>
           <p class="project-desc">
